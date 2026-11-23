@@ -15,6 +15,7 @@ import {
 import { loadTileBitmap } from "@/app/lib/tileCache";
 import type { PublicVisitor } from "@/interfaces/visitor.interface";
 import { accentFor, avatarSvg } from "@/app/lib/avatar";
+import { BASE_PATH } from "@/app/lib/basePath";
 
 type Props = {
   visitors: PublicVisitor[];
@@ -203,13 +204,13 @@ export function GlobeView({
 
       const [{ default: Globe }, countries, states, labels] = await Promise.all([
         import("globe.gl"),
-        fetch("/countries.geojson").then(
+        fetch(`${BASE_PATH}/countries.geojson`).then(
           (r) => r.json() as Promise<{ features: object[] }>
         ),
-        fetch("/states.geojson").then(
+        fetch(`${BASE_PATH}/states.geojson`).then(
           (r) => r.json() as Promise<{ features: StateFeature[] }>
         ),
-        fetch("/labels.json").then((r) => r.json() as Promise<PlaceLabel[]>),
+        fetch(`${BASE_PATH}/labels.json`).then((r) => r.json() as Promise<PlaceLabel[]>),
       ]);
       if (cancelled || !hostRef.current) return;
 
