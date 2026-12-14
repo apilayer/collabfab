@@ -5,7 +5,7 @@ import { BASE_PATH } from "./basePath";
  * Origin from NEXT_PUBLIC_SITE_ORIGIN, path from NEXT_PUBLIC_BASE_PATH. Locally the base path is empty, so the
  * path falls back to the production one and the canonical still points at the live page.
  */
-const DEFAULT_ORIGIN = "https://apilayer.com";
+const DEFAULT_ORIGIN = "https://ipstack.com";
 const DEFAULT_PATH = "/devtools/real-time-tracker";
 
 export const SITE = {

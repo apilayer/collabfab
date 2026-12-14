@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     "ip geolocation globe",
     "ipstack",
   ],
-  alternates: { canonical: "/" },
+  alternates: { canonical: SITE_URL },
   openGraph: {
     type: "website",
     url: SITE_URL,
