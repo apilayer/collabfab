@@ -14,7 +14,7 @@ export const SITE = {
   publicPath: BASE_PATH || DEFAULT_PATH,
   tagline: "Find people to build with, on a live 3D globe",
   description:
-    "See everyone who has the page open right now on a 3D globe, placed by real-time IP geolocation. Say what you are building, and an explainable Handshake Score ranks who is worth reaching out to by shared working hours, language, interests and distance.",
+    "See who has this page open right now on a 3D globe, placed by IP geolocation, and find who is worth meeting by working hours, language and interests.",
   locale: "en_US",
 } as const;
 
