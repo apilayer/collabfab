@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm";
 import { db } from "@/app/lib/db";
 import { visitors } from "@/app/lib/db/schema";
 import { getSessionId } from "@/app/lib/identity";
+import { withApiLogging } from "@/app/lib/logger";
 import { ensureSchema, getVisitor, logEvent, toPublic } from "@/app/lib/presence";
 import type { ProfileInput } from "@/interfaces/visitor.interface";
 
@@ -49,7 +50,7 @@ const cleanTags = (v: unknown): string | null => {
   return list.length ? [...new Set(list)].join(",") : null;
 };
 
-export async function PUT(request: NextRequest) {
+export const PUT = withApiLogging("PUT /api/profile", async (request: NextRequest) => {
   const sessionId = await getSessionId();
   if (!sessionId) {
     return Response.json({ error: "No session cookie — reload the page." }, { status: 428 });
@@ -113,4 +114,4 @@ export async function PUT(request: NextRequest) {
   }
 
   return Response.json({ you: toPublic({ ...existing, ...patch }, sessionId) });
-}
+});

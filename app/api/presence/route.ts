@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { getClientIp, getSessionId, getUserAgent } from "@/app/lib/identity";
 import { lookupIp, moduleStatus } from "@/app/lib/ipstackLookup";
+import { withApiLogging } from "@/app/lib/logger";
 import {
   getVisitor,
   listActivity,
@@ -21,7 +22,7 @@ const GEO_REFRESH_MS = 10 * 60_000;
  * The single endpoint the globe polls: it heartbeats the caller, then returns
  * everyone currently live plus the recent activity feed.
  */
-export async function GET(request: NextRequest) {
+export const GET = withApiLogging("GET /api/presence", async (request: NextRequest) => {
   const sessionId = await getSessionId();
   if (!sessionId) {
     return Response.json(
@@ -108,4 +109,4 @@ export async function GET(request: NextRequest) {
   };
 
   return Response.json(payload, { headers: { "cache-control": "no-store" } });
-}
+});

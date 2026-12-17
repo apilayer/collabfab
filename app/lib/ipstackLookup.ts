@@ -1,4 +1,5 @@
 import type { IPstackResponse } from "./ipstack";
+import { loggedFetch } from "./logger";
 
 const IPSTACK_BASE = "http://api.ipstack.com";
 
@@ -45,7 +46,7 @@ function buildUrl(target: string, key: string) {
 async function call(target: string, key: string) {
   const url = buildUrl(target, key);
   const started = Date.now();
-  const res = await fetch(url, { cache: "no-store" });
+  const res = await loggedFetch("upstream:ipstack-presence", url, { cache: "no-store" });
   const body = (await res.json()) as IPstackResponse;
   return { url, status: res.status, elapsedMs: Date.now() - started, body };
 }

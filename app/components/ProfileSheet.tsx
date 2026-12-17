@@ -5,6 +5,7 @@ import type { ProfileInput, PublicVisitor } from "@/interfaces/visitor.interface
 import { Avatar } from "./Avatar";
 import { CloseIcon } from "./Icons";
 import { BASE_PATH } from "@/app/lib/basePath";
+import { loggedFetch } from "@/app/lib/logger";
 
 type Field = {
   key: keyof ProfileInput;
@@ -63,7 +64,7 @@ export function ProfileSheet({
     setSaving(true);
     setError(null);
     try {
-      const res = await fetch(`${BASE_PATH}/api/profile`, {
+      const res = await loggedFetch("client:PUT /api/profile", `${BASE_PATH}/api/profile`, {
         method: "PUT",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(form),

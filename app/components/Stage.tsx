@@ -14,6 +14,7 @@ import { MatchStrip } from "./MatchStrip";
 import { AttributionBanner } from "./ApiBanner";
 import { FaqModal } from "./FaqModal";
 import { BASE_PATH } from "@/app/lib/basePath";
+import { loggedFetch } from "@/app/lib/logger";
 
 const POLL_MS = 4000;
 
@@ -47,7 +48,7 @@ export function Stage() {
     if (inFlight.current) return;
     inFlight.current = true;
     try {
-      const res = await fetch(`${BASE_PATH}/api/presence${refresh ? "?refresh=1" : ""}`, {
+      const res = await loggedFetch("client:GET /api/presence", `${BASE_PATH}/api/presence${refresh ? "?refresh=1" : ""}`, {
         cache: "no-store",
       });
       const json = await res.json();
@@ -179,7 +180,7 @@ export function Stage() {
   async function wave(id: string) {
     setWaved((s) => new Set(s).add(id));
     try {
-      await fetch(`${BASE_PATH}/api/wave`, {
+      await loggedFetch("client:POST /api/wave", `${BASE_PATH}/api/wave`, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ targetId: id }),

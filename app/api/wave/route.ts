@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import { getSessionId } from "@/app/lib/identity";
+import { withApiLogging } from "@/app/lib/logger";
 import { getVisitor, logEvent, toPublic } from "@/app/lib/presence";
 
 export const dynamic = "force-dynamic";
@@ -8,7 +9,7 @@ export const dynamic = "force-dynamic";
  * A wave is the one social primitive here: it writes a line into the shared
  * activity feed so the other person sees it on their own globe.
  */
-export async function POST(request: NextRequest) {
+export const POST = withApiLogging("POST /api/wave", async (request: NextRequest) => {
   const sessionId = await getSessionId();
   if (!sessionId) {
     return Response.json({ error: "No session cookie — reload the page." }, { status: 428 });
@@ -39,4 +40,4 @@ export async function POST(request: NextRequest) {
   });
 
   return Response.json({ ok: true });
-}
+});
